@@ -49,33 +49,33 @@ Roles: Guest (unauthenticated), Student, Admin. No separate Instructor role in M
 - Password reset with expiring single-use token and configured mail; profile name/locale/password updates require appropriate verification. No self-service role changes.
 - Tests: valid registration, invalid/duplicate email, role injection, login/logout, reset expiry/reuse, profile ownership.
 
-### FR-02 Roles and permissions — D01
+### FR-02 Roles and permissions — D02
 - Admin/Student roles; seed demo admin securely via environment or controlled command. Never hardcode real credentials.
 - Middleware and policies enforce authorization on every protected server action, not only Blade buttons. Prevent IDOR and mass assignment. Admin user list paginated, no sensitive fields.
 - Tests: student denied admin routes and writes, altered IDs denied, guest denied protected content. Choose consistent 403/404 behavior.
 
-### FR-03 Courses — D02
+### FR-03 Courses — D03
 - Admin CRUD: bilingual titles/descriptions, unique slug, optional image, nonnegative decimal price, currency, draft/published/archived status.
 - Publish only valid bilingual course with at least one section and valid lesson. Only published courses appear in catalog/detail pages. Paginate and eager-load.
 - Archive hides public catalog and blocks new enrollment while preserving records; proposed policy retains existing active student access. No unarchive in MVP.
 - Price zero = free; positive = paid demo. USD is proposed default; currency configurable. No actual charge.
 - Tests: CRUD permission, validation, publish prerequisites, public visibility, archive retention, pricing.
 
-### FR-04 Sections and lessons — D03
+### FR-04 Sections and lessons — D04
 - Admin CRUD for sections and lessons; bilingual title/description where required, deterministic ordering by position then ID.
 - Accept validated YouTube video ID or extract from allowlisted YouTube URL. Construct embed URL server-side from validated ID; never accept arbitrary iframe/HTML. Do not promise DRM or secure paid-video distribution.
 - Student player displays ordered lessons, next/previous navigation; access requires active enrollment for the same course. Failed video does not auto-complete a lesson.
 - Proposed integrity rule: no destructive or structural content changes after first enrollment; retain related progress. Coordinate any ambiguity about allowed reordering with PO before implementing.
 - Tests: ordering, invalid IDs, nested ownership, protected player, content deletion restrictions.
 
-### FR-05 Enrollment — D04
+### FR-05 Enrollment — D05
 - Free published course: create active enrollment. Paid published course: create pending request, store price/currency snapshot for demo purposes.
 - Admin alone transitions pending → active or rejected; record decision actor/time and optional note. No reopening rejected in MVP. Pending/rejected cannot watch lessons.
 - Reject enrollment in draft/archived courses; enforce unique student/course at DB level, including concurrent requests. Duplicate request returns existing state without a second record.
 - My Courses displays only current student's registrations and statuses; active alone links to player.
 - Tests: free/paid, duplicates, concurrent integrity, approval/rejection, student cannot approve, inaccessible pending/rejected, ownership.
 
-### FR-06 Progress — D05
+### FR-06 Progress — D06
 - Manual Mark complete POST requires authentication, active enrollment, and lesson belonging to same enrolled course. Never trust user_id, enrollment status or course ownership from request.
 - Unique enrollment/lesson completion at DB level, idempotent repeated requests. Progress = completed eligible lessons / total eligible lessons × 100; 0 for empty course, rounded whole number, never over 100. 1/3 = 33%; all = 100%. No certificate or automatic video proof.
 - Student dashboard displays own course statuses, completed count, percentage and continue link for active courses only.
@@ -128,11 +128,14 @@ Framework support tables as required: password_reset_tokens, sessions, migration
 
 | Owner | Module | Delivers to others |
 |---|---|---|
-| D01 | Identity and Access | User identity, role policies, protected route conventions |
-| D02 | Course Management | Course model, status, price, slug, IDs |
-| D03 | Learning Content | Section/lesson IDs, ordered relations, player |
-| D04 | Enrollments | Active enrollment check, status transitions, access contract |
-| D05 | Student Progress | Completion service and progress/dashboard |
+| D01 | Authentication | User identity, registration as Student, login/session conventions |
+| D02 | Roles & Permissions | Roles, admin middleware, policies, protected route conventions |
+| D03 | Course Management | Course model, status, price, slug, IDs |
+| D04 | Sections & Lessons | Section/lesson IDs, ordered relations, player |
+| D05 | Enrollments | Active enrollment check, status transitions, access contract |
+| D06 | Student Progress | Completion service and progress/dashboard |
+
+Approved team (2026-12-14): six developers D01–D06 plus the instructor (`M9Nor`) as Product Owner & Tech Lead. Names, GitHub usernames and contracts are in `docs/team.md`; that file wins over the team-size fallbacks below.
 
 Every owner handles their own migrations/models/controllers/views/tests/docs and reviews others' work. Shared localization, UI, QA and DevOps tasks have explicit owners. Instructor is final PO/PM/Tech Lead. Rotate Scrum facilitator, QA coordinator and release coordinator. Student names and exact team size are pending. For 4 students combine enrollment/progress; 3: identity, courses/content, enrollment/progress; 2: identity/enrollment, courses/content/progress; 1: all modules with instructor review and scope reduction or schedule change if required. Never promise five-person scope for a one-person team without capacity review.
 

@@ -1,6 +1,6 @@
 # LMS Engineering Project — Product Requirements Document
 
-**Project ID:** LMS-001 | **Version:** 1.0 | **Date:** 2026-12-14
+**Project ID:** LMS-001 | **Version:** 1.1 | **Date:** 2026-12-14
 
 **Status:** Baseline for kickoff; pending Product Owner approval of proposed decisions.
 
@@ -51,27 +51,27 @@ FR-01.1 Register: الاسم والبريد وكلمة المرور وتأكيد
 FR-01.2 Login/logout: الدخول ببريد وكلمة مرور؛ تجديد معرف الجلسة عند الدخول وإنهاؤها عند الخروج. AC: دخول صحيح يفتح المساحة المناسبة؛ خاطئ يعرض خطأ عاماً؛ بعد الخروج لا يمكن الوصول إلى المسارات المحمية.
 FR-01.3 Password reset: رابط محدود الصلاحية لمرة واحدة عبر بريد مضبوط. AC: رمز منتهي/مستعمل يرفض، وكلمة المرور الجديدة تعمل والقديمة لا تعمل. البريد التجريبي محلي؛ تهيئة البريد للنشر قرار Gate.
 FR-01.4 Profile: تعديل الاسم واللغة وكلمة المرور بعد تحقق مناسب؛ لا تعديل ذاتي للدور. AC: لا يستطيع طالب تعديل حساب غيره؛ تعرض أخطاء الحقول بوضوح.
-### FR-02 — Authorization | Developer 01
+### FR-02 — Authorization | Developer 02
 FR-02.1 Roles: Admin وStudent؛ إنشاء Admin تجريبياً بطريقة آمنة بواسطة seed/command؛ لا تسجيل عام كإدارة. AC: Student لا يصل إلى مسارات أو عمليات Admin حتى بطلب HTTP مباشر.
 FR-02.2 Ownership: Middleware وPolicies تتحقق من الدور وملكية البيانات وصلاحية التسجيل على كل عملية محمية. AC: تغيير ID في URL/POST لا يكشف أو يعدل سجل طالب آخر؛ الرد 403 أو 404 وفق سياسة موحدة.
 FR-02.3 Admin user view: عرض قائمة المستخدمين مع pagination ومعلومات غير حساسة. AC: لا تُعرض كلمات المرور أو الرموز؛ القائمة متاحة للإدارة فقط. تعديل الأدوار من الواجهة خارج MVP.
-### FR-03 — Course Management | Developer 02
+### FR-03 — Course Management | Developer 03
 FR-03.1 Course CRUD: title_ar/en، description_ar/en، slug فريد، صورة اختيارية، price decimal، status draft/published/archived. AC: حفظ صحيح يعمل؛ السعر غير السالب والـ slug الفريد إلزاميان؛ المستخدم غير الإداري يرفض.
 FR-03.2 Publish: يتطلب محتوى ثنائي اللغة وقسماً ودرساً صالحاً على الأقل. AC: المسودة لا تظهر في الكتالوج؛ الكورس الصالح يظهر بعد النشر؛ الفارغ أو ناقص البيانات لا ينشر.
 FR-03.3 Archive: يمنع التسجيل الجديد ويخفي الكورس من الكتالوج العام؛ يحافظ على بيانات الطلاب وإتاحة المحتوى للمسجلين النشطين (قرار مقترح). AC: السجلات لا تحذف ولا يسمح بتسجيل جديد بعد الأرشفة.
 FR-03.4 Catalog/detail: قائمة منشورة مع pagination وعنوان ووصف وصورة وسعر وإجراء تسجيل مناسب. AC: لا تتسرب معلومات الدروس المحمية أو روابط الفيديو؛ صفحة غير منشورة لا تظهر للزائر.
 FR-03.5 Pricing: سعر 0 يعني مجاني؛ أكبر من 0 مدفوع تجريبي؛ عملة واحدة قابلة للضبط، افتراض USD. AC: الواجهة تعرض النوع والسعر؛ لا عملية تحصيل مالي أو تخزين بطاقة.
-### FR-04 — Sections & Lessons | Developer 03
+### FR-04 — Sections & Lessons | Developer 04
 FR-04.1 Sections: إنشاء وتعديل وترتيب أقسام داخل كورس، بعنوان عربي وإنجليزي. AC: ترتيب حتمي بواسطة position ثم id، ولا يسمح بالتعديل خارج الكورس المقصود.
 FR-04.2 Lessons: عنوان ووصف عربي/إنجليزي، section_id، position، youtube_video_id. AC: التحقق من معرف YouTube أو استخراج المعرف من رابط معتمد؛ بناء embed من معرف موثوق فقط، لا HTML عشوائي أو iframe من مصدر غير معتمد.
 FR-04.3 Player: عرض قائمة الأقسام والدروس وفيديو الدرس للمسجل النشط؛ التالي/السابق حسب الترتيب. AC: الوصول المباشر إلى درس كورس آخر يرفض؛ الدرس غير الموجود 404؛ فشل الفيديو يعرض رسالة مناسبة ولا يسجل الإكمال تلقائياً.
 FR-04.4 Content integrity: حذف محتوى المسودة فقط إن لم توجد تسجيلات/تقدم؛ المحتوى المرتبط يحتفظ بسجلاته، ويمنع الحذف البنيوي بعد أول تسجيل ضمن MVP. AC: لا حذف متسلسل للتقدم؛ إعادة ترتيب آمنة. التوسع في versioning خارج النطاق.
-### FR-05 — Enrollments | Developer 04
+### FR-05 — Enrollments | Developer 05
 FR-05.1 Free enrollment: طالب مصادق يطلب كورساً منشوراً مجانياً؛ ينشأ سجل active. AC: تكرار الطلب لا ينتج سجلاً ثانياً؛ التزامن محمي بقيد قاعدة البيانات؛ مسودة/أرشيف يرفضان.
 FR-05.2 Paid enrollment: طلب لكورس مدفوع ينشئ pending مع سعر وعملة وقت الطلب (للتجربة فقط). AC: لا وصول للدروس قبل الاعتماد؛ لا طلب بطاقة أو دفع فعلي؛ الطلب المكرر يعرض الحالة القائمة.
 FR-05.3 Admin approval: الإدارة تراجع طلبات pending وتختار active أو rejected مع تسجيل المعتمد والتاريخ وسبب اختياري. AC: الطالب لا يغير الحالة؛ active يسمح بالوصول؛ rejected يمنع؛ انتقال غير مسموح يرفض. إعادة فتح rejected خارج MVP.
 FR-05.4 My courses: عرض الكورسات النشطة وحالة الطلبات المعلقة والمرفوضة. AC: طالب يرى تسجيلاته وحدها؛ رابط التعلم متاح للنشط فقط.
-### FR-06 — Student Progress | Developer 05
+### FR-06 — Student Progress | Developer 06
 FR-06.1 Completion: زر Mark complete يرسل طلباً محمياً، ويتحقق من تسجيل نشط وأن الدرس يتبع نفس الكورس. AC: نفس الدرس لا يحتسب مرتين حتى مع طلب متزامن؛ الوصول العابر للكورسات يرفض؛ الإكمال يدوي وليس إثبات مشاهدة الفيديو.
 FR-06.2 Calculation: progress = completed eligible lessons / total eligible lessons × 100؛ الصفر عند عدم وجود دروس، عرض النسبة مقربة لعدد صحيح دون تجاوز 100. AC: 1 من 3 يعرض 33%، 3 من 3 يعرض 100%؛ السجلات غير المؤهلة لا تحتسب.
 FR-06.3 Dashboard: عرض الكورسات ونسبة التقدم وعدد الدروس المكتملة وإمكانية المتابعة. AC: الطالب يرى تقدمه فقط؛ pending/rejected لا يعرضان مشغل الدروس؛ 100% تعرض Completed دون إصدار شهادة.
@@ -106,7 +106,7 @@ Relations: roles 1:N users; users 1:N enrollments; courses 1:N sections and enro
 PHP + Laravel MVC, Blade, Tailwind CSS, JavaScript, MySQL, Eloquent, Composer, NPM/Vite, PHPUnit, GitHub Actions. Pin compatible versions and commit lockfiles after environment validation. No SPA, microservices or mandatory repository abstraction.
 Flow: Browser → web routes → middleware → controller → Form Request / Policy → Eloquent and optional service → MySQL → Blade response. Use named routes and shared layouts. Domain logic with multiple steps may use a small service/action when justified. Avoid fat controllers and unnecessary abstractions.
 Proposed route groups (exact names agreed in setup): GET /courses, GET /courses/{slug}; POST /courses/{course}/enroll; GET /student/courses; GET /student/courses/{course}/lessons/{lesson}; POST /student/courses/{course}/lessons/{lesson}/complete; /admin/courses and nested section/lesson CRUD; /admin/enrollments and PATCH decision endpoint. All writes use CSRF and authorization; HTML forms use redirects with validation errors. No public REST API required.
-Integration contract: Developer 01 delivers user identity and role checks; Developer 02 course identifiers/status/price; Developer 03 ordered lesson relation; Developer 04 active enrollment check; Developer 05 completion and progress. Changes to these interfaces require agreement from dependent owners and Tech Lead.
+Integration contract: Developer 01 delivers user identity; Developer 02 role checks and policies; Developer 03 course identifiers/status/price; Developer 04 ordered lesson relation; Developer 05 active enrollment check; Developer 06 completion and progress. Changes to these interfaces require agreement from dependent owners and Tech Lead.
 
 ## 11. Non-functional requirements
 NFR-01 Security: CSRF, output escaping against XSS, parameterized Eloquent, Form Requests, policies, login throttling, password hashing; no secrets in Git or AI prompts. Allowlist YouTube iframe origin; validate image type/size (proposed max 2 MB); no arbitrary uploads.
@@ -120,11 +120,11 @@ NFR-08 Compatibility: current installed Chromium and at least one alternative br
 
 ## 12. Jira backlog seed and traceability
 Epic E01 Setup: T01 Laravel repo/env/README; T02 shared schema and seed; T03 CI/lint/build. Owner Tech Lead + team, Sprint 1.
-Epic E02 Identity: T04 register/login/logout (FR-01); T05 reset/profile (FR-01); T06 roles/policies/users list (FR-02). Owner D01, Sprint 1.
-Epic E03 Courses: T07 course migration/model; T08 admin CRUD/status; T09 public catalog/detail/pricing (FR-03). Owner D02, Sprint 1.
-Epic E04 Content: T10 sections and ordering; T11 lessons CRUD/video; T12 protected player (FR-04, FR-05). Owner D03, Sprint 1–2.
-Epic E05 Enrollment: T13 enrollment schema/free; T14 paid request/approval; T15 my courses/access (FR-05). Owner D04, Sprint 2; schema/interface planned Sprint 1.
-Epic E06 Progress: T16 completion/constraints; T17 calculation/dashboard (FR-06). Owner D05, Sprint 2; unit logic may begin Sprint 1.
+Epic E02 Identity: T04 register/login/logout (FR-01); T05 reset/profile (FR-01); T06 roles/policies/users list (FR-02). Owner D01 (T04–T05) and D02 (T06), Sprint 1.
+Epic E03 Courses: T07 course migration/model; T08 admin CRUD/status; T09 public catalog/detail/pricing (FR-03). Owner D03, Sprint 1.
+Epic E04 Content: T10 sections and ordering; T11 lessons CRUD/video; T12 protected player (FR-04, FR-05). Owner D04, Sprint 1–2.
+Epic E05 Enrollment: T13 enrollment schema/free; T14 paid request/approval; T15 my courses/access (FR-05). Owner D05, Sprint 2; schema/interface planned Sprint 1.
+Epic E06 Progress: T16 completion/constraints; T17 calculation/dashboard (FR-06). Owner D06, Sprint 2; unit logic may begin Sprint 1.
 Epic E07 Integration: T18 ar/en/RTL; T19 admin/student dashboard integration; T20 responsive/error/empty states (FR-07/08). Shared, both sprints.
 Epic E08 QA: T21 identity/access tests; T22 enrollment/progress/integrity tests; T23 end-to-end/manual security and regression (NFR). All owners + QA coordinator, both sprints.
 Epic E09 Release: T24 Staging deploy; T25 release checks/rollback; T26 production/demo/documentation. Release coordinator + instructor, Sprint 2 (Staging setup early).
@@ -134,7 +134,7 @@ These IDs are planning references, not actual Jira issue keys. Estimates and ass
 Method proposed: Lightweight Scrum, two one-week sprints. Daily 10-minute stand-up, weekly planning/review/retro; work outside sessions tracked in Jira. 180-minute session template: 10 stand-up + 35 concepts + 15 planning + 90 practice + 20 review + 10 next actions (adjust for kickoff/release).
 Sprint 1: S1 kickoff/PRD/roles; S2 Miro/ERD/architecture; S3 Jira/Git/VS Code/bootstrap; S4 authentication/authorization; S5 courses/content + review. Exit: shared contracts approved, repo runs locally, core identity and admin content work, tests pass for merged scope.
 Sprint 2: S6 enrollments; S7 progress/dashboard; S8 integration/localization; S9 security/testing/Staging; S10 release gate, demo, individual assessment, retrospective. Exit: accepted P0 journey, documented and tested release candidate, production only if gate passes.
-Ownership for five: D01 Identity/Access; D02 Courses; D03 Content; D04 Enrollments; D05 Progress. Each owns migrations/model/controller/views/tests/docs. Shared UI, QA, localization and DevOps remain explicit tasks. For 4: combine enrollment/progress. For 3: identity; courses/content; enrollment/progress. For 2: identity/enrollment; courses/content/progress. For 1: combine all, instructor reviews, reduce scope or extend duration before committing if infeasible. Rotate Scrum facilitator, QA coordinator and release coordinator; not separate hires.
+Approved team (v1.1): six developers — D01 Authentication; D02 Roles & Permissions; D03 Courses; D04 Sections & Lessons; D05 Enrollments; D06 Progress; see docs/team.md. Original fallback ownership for five: D01 Identity/Access; D02 Courses; D03 Content; D04 Enrollments; D05 Progress. Each owns migrations/model/controller/views/tests/docs. Shared UI, QA, localization and DevOps remain explicit tasks. For 4: combine enrollment/progress. For 3: identity; courses/content; enrollment/progress. For 2: identity/enrollment; courses/content/progress. For 1: combine all, instructor reviews, reduce scope or extend duration before committing if infeasible. Rotate Scrum facilitator, QA coordinator and release coordinator; not separate hires.
 Capacity risk: 1–2 students cannot safely be promised full MVP in two weeks; validate estimates and dependencies during kickoff and agree reduced scope if needed. No assumed velocity or actual student names.
 
 ## 14. Collaboration workflow and change control
@@ -174,4 +174,4 @@ Proposed decisions requiring approval: Lightweight Scrum, admin-only simulated p
 - [ ] Review UAT scenarios and release gate before implementation.
 - [ ] Record changes and approvals in version history.
 
-Version history: 1.0 (2026-12-14) — baseline consolidated from approved discovery answers and previously proposed project plan; detailed acceptance criteria and unresolved decisions added. This document does not claim implementation, testing, Jira issue creation or deployment has occurred.
+Version history: 1.1 (2026-12-14) — PO approved a six-developer team; Authentication and Roles & Permissions split into D01 and D02, later modules renumbered D03–D06 (docs/team.md). 1.0 (2026-12-14) — baseline consolidated from approved discovery answers and previously proposed project plan; detailed acceptance criteria and unresolved decisions added. This document does not claim implementation, testing, Jira issue creation or deployment has occurred.
