@@ -1,6 +1,6 @@
 # Team and module ownership
 
-Approved by the Product Owner on 2026-12-14. This file is the source of truth for who owns which module.
+Approved by the Product Owner on 2026-12-14. This file is the source of truth for who owns which module. For day-to-day workflow (Jira, Git, PRs, reviews) see [`docs/workflow.md`](workflow.md).
 Contact details stay outside Git; only GitHub usernames are listed here.
 
 ## Owners
