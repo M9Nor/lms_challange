@@ -75,7 +75,7 @@ Roles: Guest (unauthenticated), Student, Admin. No separate Instructor role in M
 - My Courses displays only current student's registrations and statuses; active alone links to player.
 - Tests: free/paid, duplicates, concurrent integrity, approval/rejection, student cannot approve, inaccessible pending/rejected, ownership.
 
-### FR-06 Progress — D06
+### FR-06 Progress — D05
 - Manual Mark complete POST requires authentication, active enrollment, and lesson belonging to same enrolled course. Never trust user_id, enrollment status or course ownership from request.
 - Unique enrollment/lesson completion at DB level, idempotent repeated requests. Progress = completed eligible lessons / total eligible lessons × 100; 0 for empty course, rounded whole number, never over 100. 1/3 = 33%; all = 100%. No certificate or automatic video proof.
 - Student dashboard displays own course statuses, completed count, percentage and continue link for active courses only.
@@ -132,10 +132,9 @@ Framework support tables as required: password_reset_tokens, sessions, migration
 | D02 | Roles & Permissions | Roles, admin middleware, policies, protected route conventions |
 | D03 | Course Management | Course model, status, price, slug, IDs |
 | D04 | Sections & Lessons | Section/lesson IDs, ordered relations, player |
-| D05 | Enrollments | Active enrollment check, status transitions, access contract |
-| D06 | Student Progress | Completion service and progress/dashboard |
+| D05 | Enrollments & Student Progress | Active enrollment check, status transitions, access contract; completion service and progress/dashboard |
 
-Approved team (2026-12-14): six developers D01–D06 plus the instructor (`M9Nor`) as Product Owner & Tech Lead. Names, GitHub usernames and contracts are in `docs/team.md`; that file wins over the team-size fallbacks below.
+Approved team (2026-12-14): five developers D01–D05 plus the instructor (`M9Nor`) as Product Owner & Tech Lead. Names, GitHub usernames and contracts are in `docs/team.md`; that file wins over the team-size fallbacks below.
 
 Every owner handles their own migrations/models/controllers/views/tests/docs and reviews others' work. Shared localization, UI, QA and DevOps tasks have explicit owners. Instructor is final PO/PM/Tech Lead. Rotate Scrum facilitator, QA coordinator and release coordinator. Student names and exact team size are pending. For 4 students combine enrollment/progress; 3: identity, courses/content, enrollment/progress; 2: identity/enrollment, courses/content/progress; 1: all modules with instructor review and scope reduction or schedule change if required. Never promise five-person scope for a one-person team without capacity review.
 
