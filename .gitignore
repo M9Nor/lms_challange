@@ -1,0 +1,32 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+auth.json
+
+# Laravel (added ahead of the T01 scaffold)
+/vendor/
+/node_modules/
+/public/build/
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+.phpunit.result.cache
+.phpunit.cache
+npm-debug.log
+yarn-error.log
+
+# Local Claude settings
+.claude/settings.local.json
+
+# Office lock files
+~$*
