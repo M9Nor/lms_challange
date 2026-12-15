@@ -125,7 +125,7 @@ git add <الملفات>
 git commit -m "feat(LMS-16): add registration form and validation"
 ```
 
-**5. إذا تقدّم `develop` أثناء عملك، حدّث فرعك:**
+**5. إذا تقدّم `develop` أثناء عملك، حدّث فرعك** (أو اضغط زر **Update branch** في صفحة الـ PR):
 ```bash
 git pull origin develop
 ```
@@ -135,7 +135,9 @@ git pull origin develop
 git push -u origin feature/LMS-16-student-registration
 ```
 
-**7. افتح PR على GitHub من فرعك إلى `develop`**، ثم انقل المهمة في Jira إلى Code Review، وأضف رابط الـ PR كتعليق عليها.
+**7. افتح PR على GitHub من فرعك إلى `develop`** (هو الفرع الافتراضي في المستودع)، ثم انقل المهمة في Jira إلى Code Review، وأضف رابط الـ PR كتعليق عليها. وصف الـ PR يأتي جاهزاً من قالب المستودع: املأه كاملاً.
+
+**عنوان الـ PR مهم:** الدمج في هذا المستودع بطريقة **Squash** فقط، أي أن الـ PR كله يصبح commit واحداً على `develop` عنوانه هو عنوان الـ PR. لذلك اكتب العنوان بنفس صيغة الـ commit: `feat(LMS-16): add student registration`.
 
 ### رسائل الـ commit
 
@@ -200,7 +202,8 @@ Jira: LMS-xx — <عنوان المهمة>
   - **Request changes:** يحتاج تعديل، ويُمنع الدمج حتى يُحل.
   - **Comment:** ملاحظة بدون قرار.
 - **كصاحب الـ PR:** ردّ على كل تعليق، وعدّل ثم ارفع التعديل. أي push جديد يُسقط الموافقة السابقة، فاطلب المراجعة من جديد.
-- **الدمج:** يدمج الـ Tech Lead فقط، بعد الموافقة وحل كل النقاشات.
+- **الدمج:** يدمج الـ Tech Lead فقط، بطريقة Squash، بعد الموافقة وحل كل النقاشات. بعد الدمج يُحذف الفرع تلقائياً من GitHub.
+- **الـ Tech Lead يُضاف كمراجع تلقائياً** على كل PR (ملف `.github/CODEOWNERS`)، لكن موافقة زميل تبقى مطلوبة.
 
 ---
 
