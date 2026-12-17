@@ -4,6 +4,7 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    /* Instrument Sans has no Arabic glyphs: Arabic text falls through to these system fonts. */
+    --font-sans: 'Instrument Sans', 'Segoe UI', Tahoma, 'Geeza Pro', 'Noto Sans Arabic', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
