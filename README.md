@@ -60,8 +60,22 @@ vendor/bin/pint --test  # code style
 npm run build           # front-end build
 ```
 
-Tests currently run against an in-memory SQLite database (`phpunit.xml`), so they do not need MySQL.
-An isolated MySQL test database is planned with CI (task T03).
+Locally, tests run against an in-memory SQLite database (`phpunit.xml`), so they do not need MySQL.
+
+## Continuous integration
+
+GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml), Jira LMS-15) runs on every pull request
+to `develop` or `main`, and on pushes to them. Three jobs must pass:
+
+| Job | Command |
+|---|---|
+| Tests | `php artisan migrate` then `php artisan test`, on a throwaway MySQL 8.4 service |
+| Code style | `vendor/bin/pint --test` |
+| Front-end build | `npm ci` then `npm run build` |
+
+In CI the tests use MySQL, the project database, so database constraints behave as in production.
+The CI database exists only for that run; it is never staging or production. Run the three checks
+locally before you push; fix code style with `vendor/bin/pint`.
 
 ## Branches
 
