@@ -3,6 +3,7 @@
 A training Learning Management System built with Laravel MVC by a small team over two sprints.
 Scope, roles and acceptance criteria live in the PRD: [`LMS-PRD-v1.0.md`](LMS-PRD-v1.0.md).
 Team and AI working rules live in [`CLAUDE.md`](CLAUDE.md).
+Before building pages, read the front-end conventions (layout, ar/en, RTL): [`docs/frontend.md`](docs/frontend.md).
 
 > Status: project bootstrap (Jira LMS-13, planning task T01). No product features are implemented yet.
 
